@@ -1,0 +1,241 @@
+{
+  "default_preset": "auto",
+  "default_phase_mode": "blueprint",
+  "max_phases": 6,
+  "single_max_tasks": 3,
+  "review_policy_single": "phase_end",
+  "review_policy_blueprint": "milestone",
+  "inline_diff_max_bytes": 14000,
+  "web_advisor": {
+    "enabled": true,
+    "python_exe": "<GEMINI_WEB_BRIDGE_ROOT>\\.venv\\Scripts\\python.exe",
+    "cli_path": "<GEMINI_WEB_BRIDGE_ROOT>\\gemini_web_bridge\\cli.py",
+    "cdp_url": "http://127.0.0.1:9222",
+    "cdp_fast_probe": true,
+    "cdp_probe_timeout_sec": 1.0,
+    "connect_retries": 2,
+    "connect_backoff_sec": 0.3,
+    "timeout_sec": 240,
+    "stage_timeouts_sec": {
+      "plan": 240,
+      "pre_review": 240,
+      "ask_web": 150,
+      "pre_escalation": 150
+    },
+    "model_preference": "pro",
+    "model_priority": [
+      "Pro",
+      "Thinking",
+      "Deep Think",
+      "Advanced",
+      "Ultra",
+      "Neon"
+    ],
+    "max_discussion_rounds": 3,
+    "web_self_critique_planning": true,
+    "prefer_web_before_cli_escalation": true,
+    "web_pre_review": true,
+    "fallback_on_unavailable": "continue_cli_only"
+  },
+  "enable_phase_review": false,
+  "idle_timeout": 600,
+  "check_interval_sec": 120,
+  "max_verify_retries": 2,
+  "hygiene_gate": {
+    "enabled": true,
+    "changed_files_only": true,
+    "ruff_select": "F,SIM",
+    "vulture_min_confidence": 80,
+    "timeout_sec": 30
+  },
+  "cache_stale_rebuild_sec": 900,
+  "cache_stale_min_ctx": 30000,
+  "warn_calls_per_round": 30,
+  "session_mode": "legacy",
+  "stream_json_warm_ttl_sec": 90,
+  "stream_json_max_context_tokens": 80000,
+  "stream_json_max_turns": 12,
+  "stream_json_connect_retries": 2,
+  "stream_json_connect_backoff_sec": 0.2,
+  "commander": {
+    "model": "gemini-4-neon-high",
+    "effort": "high",
+    "timeout": 0
+  },
+  "planner": {
+    "model": "gemini-4-neon-medium",
+    "effort": "medium",
+    "timeout": 0
+  },
+  "tiers": {
+    "light": {
+      "code": {
+        "model": "gemini-4-neon-medium",
+        "effort": "medium",
+        "timeout": 0
+      },
+      "review": {
+        "model": "gemini-4-neon-medium",
+        "effort": "medium",
+        "timeout": 0
+      }
+    },
+    "standard": {
+      "code": {
+        "model": "gemini-4-neon-high",
+        "effort": "high",
+        "timeout": 0
+      },
+      "review": {
+        "model": "gemini-4-neon-medium",
+        "effort": "medium",
+        "timeout": 0
+      }
+    },
+    "heavy": {
+      "code": {
+        "model": "gemini-4-neon-high",
+        "effort": "high",
+        "timeout": 0
+      },
+      "review": {
+        "model": "gemini-4-neon-high",
+        "effort": "high",
+        "timeout": 0
+      },
+      "review_xhigh": {
+        "model": "gemini-4-neon-xhigh",
+        "effort": "xhigh",
+        "timeout": 0
+      }
+    }
+  },
+  "presets": {
+    "auto": {
+      "default_tier": "standard",
+      "min_tier": "light",
+      "max_tier": "heavy",
+      "allow_dynamic_tier": true,
+      "escalate_on_revise": true
+    },
+    "economy": {
+      "default_tier": "light",
+      "min_tier": "light",
+      "max_tier": "light",
+      "allow_dynamic_tier": false,
+      "escalate_on_revise": false
+    },
+    "balanced": {
+      "default_tier": "standard",
+      "min_tier": "standard",
+      "max_tier": "heavy",
+      "allow_dynamic_tier": false,
+      "escalate_on_revise": true
+    },
+    "heavy": {
+      "default_tier": "heavy",
+      "min_tier": "heavy",
+      "max_tier": "heavy",
+      "allow_dynamic_tier": false,
+      "escalate_on_revise": false
+    },
+    "eco": {
+      "default_tier": "standard",
+      "min_tier": "light",
+      "max_tier": "heavy",
+      "allow_dynamic_tier": true,
+      "escalate_on_revise": true,
+      "model_routes": {
+        "planner": {
+          "model": "gemini-helium-medium",
+          "effort": "medium"
+        },
+        "light": {
+          "code": {
+            "model": "gemini-helium-medium",
+            "effort": "medium"
+          },
+          "review": {
+            "model": "gemini-helium-medium",
+            "effort": "medium"
+          }
+        },
+        "standard": {
+          "code": {
+            "model": "gemini-4-neon-medium",
+            "effort": "medium"
+          },
+          "review": {
+            "model": "gemini-helium-medium",
+            "effort": "medium"
+          }
+        },
+        "heavy": {
+          "code": {
+            "model": "gemini-4-neon-high",
+            "effort": "high"
+          },
+          "review": {
+            "model": "gemini-4-neon-high",
+            "effort": "high"
+          },
+          "review_xhigh": {
+            "model": "gemini-4-neon-xhigh",
+            "effort": "xhigh"
+          }
+        }
+      }
+    }
+  },
+  "pricing_reference": {
+    "disclaimer": "仅为本机可编辑参考牌价与缓存倍数假设，非服务端最终计费规则或账户真实余量。",
+    "currency": "USD",
+    "unit": "per_million_tokens",
+    "cache_read_multiplier": 0.1,
+    "default": {
+      "input_per_million": 1.25,
+      "output_per_million": 10.0
+    },
+    "models": {
+      "gemini-4-neon-medium": {
+        "input_per_million": 0.6,
+        "output_per_million": 5.0
+      },
+      "gemini-4-neon-high": {
+        "input_per_million": 1.25,
+        "output_per_million": 10.0
+      },
+      "gemini-4-neon-xhigh": {
+        "input_per_million": 2.5,
+        "output_per_million": 20.0
+      },
+      "gemini-helium-low": {
+        "input_per_million": 1.5,
+        "cache_read_per_million": 0.075,
+        "output_per_million": 7.5
+      },
+      "gemini-helium-medium": {
+        "input_per_million": 1.5,
+        "cache_read_per_million": 0.075,
+        "output_per_million": 7.5
+      },
+      "gemini-helium-high": {
+        "input_per_million": 1.5,
+        "cache_read_per_million": 0.075,
+        "output_per_million": 7.5
+      },
+      "gemini-helium-xhigh": {
+        "input_per_million": 1.5,
+        "cache_read_per_million": 0.075,
+        "output_per_million": 7.5
+      }
+    }
+  },
+  "budget_guards": {
+    "max_recorded_est_5h_usd": 0,
+    "max_recorded_est_7d_usd": 0,
+    "on_exceed": "need_human",
+    "downgrade_preset": "eco",
+    "hard_stop_multiplier": 1.5
+  }
+}

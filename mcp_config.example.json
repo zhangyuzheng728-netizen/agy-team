@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agy-team": {
+      "command": "<PYTHON312_EXE>",
+      "args": [
+        "<AGY_TEAM_ROOT>\\mcp_server.py"
+      ]
+    }
+  }
+}
